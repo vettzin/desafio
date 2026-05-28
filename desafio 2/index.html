@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <div class="imc">
+        <h2>Calculadora de imc</h2>
+
+        <input type="number" id="peso" placeholder="Digite seu peso">
+        <input type="number" id="altura" placeholder="Digite sua altura">
+        <button onclick="calcular()">Calcular</button>
+
+        <p id="resultado"></p>
+        <p id="class"></p>
+    </div>
+
+    <script>
+        function calcular() {
+            let peso = Number(document.getElementById("peso").value);
+            let altura = Number(document.getElementById("altura").value);
+
+            let altura_real = altura * altura;
+            let resultado = peso / altura_real;
+
+            if ( resultado < 18.5) {
+                document.getElementById("resultado").innerHTML="resultado: " + resultado;
+                document.getElementById("class").innerHTML="magreza";
+            }
+            else if ( resultado > 18.5 && resultado < 24.9) {
+                document.getElementById("resultado").innerHTML="resultado: " + resultado;
+                document.getElementById("class").innerHTML="normal";
+            }
+            else if ( resultado > 25 && resultado < 29.9) {
+                document.getElementById("resultado").innerHTML="resultado: " + resultado;
+                document.getElementById("class").innerHTML="sobrepeso";
+            }
+            else if ( resultado > 30) {
+                document.getElementById("resultado").innerHTML="resultado: " + resultado;
+                document.getElementById("resultado").innerHTML="obesidade";
+            }
+        }
+    </script>
+</body>
+</html>

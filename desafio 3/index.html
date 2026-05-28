@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<title>Jogo de Adivinhação</title>
+</head>
+
+<body>
+
+<h2>Jogo de Adivinhação</h2>
+
+<input type="number" id="numero" placeholder="Digite um número">
+<button onclick="verificar()">Tentar</button>
+
+<p id="mensagem"></p>
+<p id="tentativas"></p>
+
+<script>
+
+let numeroSecreto = Math.floor(Math.random() * 100) + 1;
+let contador = 0;
+
+function verificar() {
+
+    let valor = Number(document.getElementById("numero").value);
+
+    contador++;
+
+    if(valor > numeroSecreto){
+        document.getElementById("mensagem").innerHTML = "Muito alto";
+    }
+    else if(valor < numeroSecreto){
+        document.getElementById("mensagem").innerHTML = "Muito baixo";
+    }
+    else{
+        document.getElementById("mensagem").innerHTML = "Acertou!";
+    }
+
+    document.getElementById("tentativas").innerHTML =
+    "Tentativas: " + contador;
+
+}
+
+</script>
+
+</body>
+</html>

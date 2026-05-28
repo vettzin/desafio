@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<title>Detector de Palíndromos</title>
+</head>
+<body>
+
+<h2>Detector de Palíndromos</h2>
+
+<input type="text" id="frase"
+placeholder="Digite uma frase">
+
+<button onclick="analisar()">Analisar</button>
+
+<p id="caracteres"></p>
+<p id="palavras"></p>
+<p id="invertida"></p>
+<p id="palindromo"></p>
+
+<script>
+
+function analisar(){
+
+    let frase =
+    document.getElementById("frase").value;
+
+    let invertida =
+    frase.split("").reverse().join("");
+
+    let limpa =
+    frase.toLowerCase().replaceAll(" ", "");
+
+    let limpaInvertida =
+    limpa.split("").reverse().join("");
+
+    let resultado =
+    limpa == limpaInvertida
+    ? "É palíndromo"
+    : "Não é palíndromo";
+
+    document.getElementById("caracteres").innerHTML =
+    "Quantidade de caracteres: " + frase.length;
+
+    document.getElementById("palavras").innerHTML =
+    "Quantidade de palavras: " +
+    frase.split(" ").length;
+
+    document.getElementById("invertida").innerHTML =
+    "Frase invertida: " + invertida;
+
+    document.getElementById("palindromo").innerHTML =
+    resultado;
+
+}
+
+</script>
+
+</body>
+</html>

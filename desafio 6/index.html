@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<title>Pedra Papel Tesoura</title>
+</head>
+<body>
+
+<h2>Pedra, Papel e Tesoura</h2>
+
+<button onclick="jogar('Pedra')">Pedra</button>
+<button onclick="jogar('Papel')">Papel</button>
+<button onclick="jogar('Tesoura')">Tesoura</button>
+
+<p id="resultado"></p>
+<p id="placar"></p>
+
+<script>
+
+let opcoes = ["Pedra", "Papel", "Tesoura"];
+
+let jogador = 0;
+let maquina = 0;
+
+function jogar(escolhaJogador){
+
+    let escolhaMaquina =
+    opcoes[Math.floor(Math.random() * 3)];
+
+    let mensagem = "";
+
+    if(escolhaJogador == escolhaMaquina){
+        mensagem = "Empate!";
+    }
+
+    else if(
+        (escolhaJogador == "Pedra" && escolhaMaquina == "Tesoura") ||
+        (escolhaJogador == "Papel" && escolhaMaquina == "Pedra") ||
+        (escolhaJogador == "Tesoura" && escolhaMaquina == "Papel")
+    ){
+        mensagem = "Você venceu!";
+        jogador++;
+    }
+
+    else{
+        mensagem = "Máquina venceu!";
+        maquina++;
+    }
+
+    document.getElementById("resultado").innerHTML =
+    "Máquina escolheu: " + escolhaMaquina +
+    "<br>" + mensagem;
+
+    document.getElementById("placar").innerHTML =
+    "Jogador: " + jogador +
+    " | Máquina: " + maquina;
+
+}
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<title>Caixa Eletrônico</title>
+</head>
+<body>
+
+<h2>Caixa Eletrônico</h2>
+
+<input type="number" id="valor" placeholder="Valor do saque">
+<button onclick="sacar()">Sacar</button>
+
+<ul id="resultado"></ul>
+
+<script>
+
+function sacar(){
+
+    let valor = Number(document.getElementById("valor").value);
+
+    let notas100 = Math.floor(valor / 100);
+    valor = valor % 100;
+
+    let notas50 = Math.floor(valor / 50);
+    valor = valor % 50;
+
+    let notas20 = Math.floor(valor / 20);
+    valor = valor % 20;
+
+    let notas10 = Math.floor(valor / 10);
+    valor = valor % 10;
+
+    let notas5 = Math.floor(valor / 5);
+
+    let resultado = "";
+
+    if(notas100 > 0){
+        resultado += "<li>" + notas100 + " nota(s) de 100</li>";
+    }
+
+    if(notas50 > 0){
+        resultado += "<li>" + notas50 + " nota(s) de 50</li>";
+    }
+
+    if(notas20 > 0){
+        resultado += "<li>" + notas20 + " nota(s) de 20</li>";
+    }
+
+    if(notas10 > 0){
+        resultado += "<li>" + notas10 + " nota(s) de 10</li>";
+    }
+
+    if(notas5 > 0){
+        resultado += "<li>" + notas5 + " nota(s) de 5</li>";
+    }
+
+    document.getElementById("resultado").innerHTML = resultado;
+
+}
+
+</script>
+
+</body>
+</html>

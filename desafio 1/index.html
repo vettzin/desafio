@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Calculadora do Caixa</title>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f2f2f2;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    .caixa {
+      background: white;
+      padding: 25px;
+      border-radius: 10px;
+      width: 300px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.2);
+    }
+
+    h2 {
+      text-align: center;
+    }
+
+    input, button {
+      width: 100%;
+      padding: 10px;
+      margin-top: 10px;
+      font-size: 16px;
+      justify-content: center;
+    }
+
+    .resultado {
+      margin-top: 15px;
+    }
+
+    .resultado p {
+      background: #eee;
+      padding: 8px;
+      border-radius: 5px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="caixa">
+    <h2>Calculadora do Caixa</h2>
+
+    <input type="number" id="valor1" placeholder="Digite o primeiro valor">
+    
+    <input type="number" id="valor2" placeholder="Digite o segundo valor">
+
+    <button onclick="calcular()">Calcular</button>
+
+    <div class="resultado">
+      <p id="soma"></p>
+      <p id="subtracao"></p>
+      <p id="multiplicacao"></p>
+      <p id="divisao"></p>
+    </div>
+  </div>
+
+  <script>
+    function calcular() {
+
+      let num1 = Number(document.getElementById("valor1").value);
+      let num2 = Number(document.getElementById("valor2").value);
+
+      // Operações
+      let soma = num1 + num2;
+      let subtracao = num1 - num2;
+      let multiplicacao = num1 * num2;
+      let divisao = num1 / num2;
+
+      document.getElementById("soma").innerHTML =
+        "Soma: " + soma;
+
+      document.getElementById("subtracao").innerHTML =
+        "Subtração: " + subtracao;
+
+      document.getElementById("multiplicacao").innerHTML =
+        "Multiplicação: " + multiplicacao;
+
+      document.getElementById("divisao").innerHTML =
+        "Divisão: " + divisao;
+    }
+  </script>
+
+</body>
+</html>
